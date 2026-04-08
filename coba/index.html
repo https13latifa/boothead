@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIMATIF FUTURE</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: #000;
+    color: white;
+    
+}
+
+/* PARTICLE CANVAS */
+#particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+/* GLOW TEXT */
+.glow {
+    font-size: 70px;
+    color: #0ff;
+    text-shadow:
+        0 0 10px #0ff,
+        0 0 20px #0ff,
+        0 0 40px #0ff;
+}
+
+/* GLASS */
+.glass {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 40px;
+}
+
+/* BUTTON NEON */
+.btn-neon {
+    border: 2px solid #0ff;
+    color: #0ff;
+    border-radius: 30px;
+    padding: 10px 25px;
+    transition: 0.3s;
+}
+.btn-neon:hover {
+    background: #0ff;
+    color: black;
+    box-shadow: 0 0 20px #0ff;
+}
+
+/* CARD 3D */
+.card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    transition: 0.5s;
+}
+.card:hover {
+    transform: rotateY(10deg) scale(1.05);
+    box-shadow: 0 0 40px #0ff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+}
+
+/* SECTION */
+section {
+    padding: 100px 0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">HIMATIF</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#proker">Proker</a></li>
+<li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="glass">
+<h1 class="glow">HIMATIF</h1>
+<p>Future Tech Organization</p>
+<button class="btn-neon mt-3">Gabung Sekarang</button>
+</div>
+</div>
+</section>
+
+<!-- PROKER -->
+<section id="proker">
+<div class="container text-center">
+<h2 class="mb-5">Program Unggulan</h2>
+
+<div class="row">
+<div class="col-md-4">
+<div class="card p-4">
+<h5>🚀 Bootcamp</h5>
+<p>Belajar coding dari nol.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-4">
+<h5>🎤 Seminar</h5>
+<p>Belajar dari profesional.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-4">
+<h5>🏆 Hackathon</h5>
+<p>Kompetisi digital.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="text-center">
+<div class="container">
+<h2>Kontak</h2>
+<p>Email: himatif@email.com</p>
+<p>Instagram: @himatif</p>
+</div>
+</section>
+
+<!-- JS PARTICLES -->
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0ff";
+
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.y += 0.5;
+        if (p.y > canvas.height) p.y = 0;
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
